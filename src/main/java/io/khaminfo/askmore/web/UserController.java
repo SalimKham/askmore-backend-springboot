@@ -115,7 +115,10 @@ public class UserController {
 	}
 
 	
-
+@GetMapping("/greeting")
+	public String greeting() {
+		return "Hello from AskMore app!";
+	}
 
 
 
