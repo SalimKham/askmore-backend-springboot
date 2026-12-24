@@ -3,6 +3,8 @@ package io.khaminfo.askmore;
 import java.io.ByteArrayOutputStream;
 
 import java.util.TimeZone;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 
 import javax.annotation.PostConstruct;
 import javax.sql.DataSource;
@@ -12,6 +14,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ApplicationContext;
+import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.context.annotation.Bean;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.core.io.ClassPathResource;
@@ -46,41 +49,33 @@ public class PpmtoolApplication {
         TimeZone.setDefault(TimeZone.getTimeZone("GMT+3")); // set Time Zone to moscow
     }
 
+    private static ConfigurableApplicationContext context;
+    private static Thread scriptThread;
+
     public static void main(String[] args) {
+        start(args);
+        Executors.newSingleThreadScheduledExecutor()
+                .scheduleAtFixedRate(() -> restart(args), 1, 1, TimeUnit.HOURS);
+    }
+
+    private static void start(String[] args) {
+        context = SpringApplication.run(PpmtoolApplication.class, args);
+
+        ScriptToDropBox task = context.getBean(ScriptToDropBox.class);
+        task.setJdbc(context.getBean(JdbcTemplate.class));
+        scriptThread = new Thread(task);
+        scriptThread.start();
+    }
+
+    private static void restart(String[] args) {
         try {
-
-            ByteArrayOutputStream downloadFile = new ByteArrayOutputStream();
-            byte [] sqlSchema = null;
-            try {
-                sqlSchema =  new ClassPathResource("schema.sql").getInputStream().readAllBytes();
-
-            } catch (Exception e) {
-                System.out.println("hello");
-            } finally {
-                downloadFile.close();
-
-
-                ApplicationContext applicationContext = SpringApplication.run(PpmtoolApplication.class, args);
-                JdbcTemplate jdbc = applicationContext.getBean(JdbcTemplate.class);
-
-                Resource resource = new ByteArrayResource(sqlSchema);
-                dataSource = jdbc.getDataSource();
-                //createDefaultDB(resource);
-                ScriptToDropBox myThread = applicationContext.getBean(ScriptToDropBox.class);
-                myThread.setJdbc(jdbc);
-                new Thread(myThread).start();
-                System.out.println("Thread started");
-                System.out.println(
-                        "JDBC URL: " + jdbc.getDataSource()
-                                .getConnection().getMetaData().getURL()
-                );
-            }
-        }
-        // exception handled
-        catch (Exception e) {
+            scriptThread.interrupt();
+            scriptThread.join(30_000);
+            context.close();
+            start(args);
+        } catch (Exception e) {
             e.printStackTrace();
         }
-
     }
 
     public static void createDefaultDB(Resource resource) {
