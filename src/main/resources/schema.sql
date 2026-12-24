@@ -56,9 +56,9 @@ CREATE MEMORY TABLE "PUBLIC"."GROUPE"(
 ALTER TABLE "PUBLIC"."GROUPE" ADD CONSTRAINT "PUBLIC"."CONSTRAINT_7" PRIMARY KEY("ID");        
 -- 3 +/- SELECT COUNT(*) FROM PUBLIC.GROUPE;   
 INSERT INTO "PUBLIC"."GROUPE" VALUES
-(1, '2/3/', 'Java Groupe 1', 1, 2, 1, '2,salim/3,Djallel/'),
-(2, '2/', 'Java Groupe 2', 0, 2, 1, '2,salim/'),
-(3, '2/', 'Java Groupe 3', 0, 2, 1, '2,salim/');            
+(1, '2/3/', 'Java Groupe 1', 1, 2, 1, '2,teacher/3,student/'),
+(2, '2/', 'Java Groupe 2', 0, 2, 1, '2,teacher/'),
+(3, '2/', 'Java Groupe 3', 0, 2, 1, '2,teacher/');            
 CREATE MEMORY TABLE "PUBLIC"."LEARNING_EVENT"(
     "ID" BIGINT DEFAULT (NEXT VALUE FOR "PUBLIC"."SYSTEM_SEQUENCE_3010B16A_CA6C_4440_AC0B_76596B1CBBE4") NOT NULL NULL_TO_DEFAULT SEQUENCE "PUBLIC"."SYSTEM_SEQUENCE_3010B16A_CA6C_4440_AC0B_76596B1CBBE4",
     "ALLOWED_GROUPES" VARCHAR(255),
@@ -88,10 +88,10 @@ CREATE MEMORY TABLE "PUBLIC"."PERSON"(
 ALTER TABLE "PUBLIC"."PERSON" ADD CONSTRAINT "PUBLIC"."CONSTRAINT_8" PRIMARY KEY("ID_USER");   
 -- 4 +/- SELECT COUNT(*) FROM PUBLIC.PERSON;   
 INSERT INTO "PUBLIC"."PERSON" VALUES
-(1, NULL, '', 'salim.kham@yandex.ru', NULL, 0, '$2a$10$/F6ouKKdUUAcFkv8dQ.3gugNtKrP.O4WcvEPVInuaV.vME5L8/Heu', 1, 1, 'admin'),
-(2, NULL, '', 'salim.kham1991@mail.ru', NULL, 0, '$2a$10$r7RJkQa4/iJ.1DbFafioeemLgMuMRdl71qgxd7aMexzT3lP90mV66', 3, 1, 'salim'),
-(3, NULL, '', 'djallel@yandex.ru', NULL, 0, '$2a$10$z.ApnOYWfcSVCIJnaek9d.UcA.GyLQAkOecy057eD6Bo3ku.xsSKi', 3, 1, 'Djallel'),
-(4, NULL, '', 'coboh71635@shopxda.com', NULL, 0, '$2a$10$k24TN.yvAbKpQVc1Eg0MkOpgNc76VOq3MsGF/1xRJoyYrAuKG3pry', 3, 1, 'azerty');           
+(1, NULL, '', 'teacher.kham@yandex.ru', NULL, 0, '$2a$10$aQDrWWRWlmloNn2PBJW8d.Hw54MA2iJ8aGU1.4RiFYlSXuaBEzaOC', 1, 1, 'admin'),
+(2, NULL, '', 'teacher.kham1991@mail.ru', NULL, 0, '$2a$10$aQDrWWRWlmloNn2PBJW8d.Hw54MA2iJ8aGU1.4RiFYlSXuaBEzaOC', 3, 1, 'teacher'),
+(3, NULL, '', 'student@yandex.ru', NULL, 0, '$2a$10$aQDrWWRWlmloNn2PBJW8d.Hw54MA2iJ8aGU1.4RiFYlSXuaBEzaOC', 3, 1, 'student'),
+(4, NULL, '', 'coboh71635@shopxda.com', NULL, 0, '$2a$10$aQDrWWRWlmloNn2PBJW8d.Hw54MA2iJ8aGU1.4RiFYlSXuaBEzaOC', 3, 1, 'azerty');           
 CREATE MEMORY TABLE "PUBLIC"."QUESTION"(
     "ID" BIGINT DEFAULT (NEXT VALUE FOR "PUBLIC"."SYSTEM_SEQUENCE_D96801DE_CDE7_4A1F_B26A_CFAE5800918A") NOT NULL NULL_TO_DEFAULT SEQUENCE "PUBLIC"."SYSTEM_SEQUENCE_D96801DE_CDE7_4A1F_B26A_CFAE5800918A",
     "QUESTION" TEXT,
@@ -166,7 +166,7 @@ ALTER TABLE "PUBLIC"."USER_INFO" ADD CONSTRAINT "PUBLIC"."CONSTRAINT_BC" PRIMARY
 -- 4 +/- SELECT COUNT(*) FROM PUBLIC.USER_INFO;
 INSERT INTO "PUBLIC"."USER_INFO" VALUES
 (1, NULL, NULL, 0, NULL, NULL, 'https://www.dropbox.com/s/aho4avlx6jfrsg3/profileimage12.png?raw=1& https://www.dropbox.com/s/0kt087envcyuned/profileimage1.png?raw=1&', 20, STRINGDECODE('\u0000'), 1),
-(2, 'Algeria', NULL, 0, 'salim', 'kham', 'https://i.pravatar.cc/50?img=27 https://i.pravatar.cc/50?img=27', 27, STRINGDECODE('\u0000'), 2),
+(2, 'Algeria', NULL, 0, 'teacher', 'kham', 'https://i.pravatar.cc/50?img=27 https://i.pravatar.cc/50?img=27', 27, STRINGDECODE('\u0000'), 2),
 (3, NULL, NULL, 0, NULL, NULL, 'https://i.pravatar.cc/50?img=78 https://i.pravatar.cc/50?img=78', 78, STRINGDECODE('\u0000'), 3),
 (4, NULL, NULL, 0, NULL, NULL, 'https://i.pravatar.cc/50?img=82 https://i.pravatar.cc/50?img=82', 82, STRINGDECODE('\u0000'), 4);               
 ALTER TABLE "PUBLIC"."USER_INFO" ADD CONSTRAINT "PUBLIC"."UK_MNHQYIHJJFYDARCG6YY2LPOYA" UNIQUE("ID_USER");     

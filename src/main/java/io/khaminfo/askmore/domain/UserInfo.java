@@ -33,7 +33,7 @@ public class UserInfo {
 	private Date birthday;
 	@Value(value = "0")
 	private int birthday_type;
-	private int rand =  new Random().nextInt(10,100);
+	private int rand =  new Random().nextInt(100);
 	@Value(value = " ")
 	private String photo = "https://i.pravatar.cc/50?img="+ rand +" https://i.pravatar.cc/50?img="+rand;
 	@Value(value = "M")

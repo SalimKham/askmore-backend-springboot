@@ -27,7 +27,7 @@ public class Groupe {
 	private int state = 1;
 	int nbr_users;
 	@ManyToOne
-	@JoinColumn(name="owner_id", updatable = false, nullable = false)
+	@JoinColumn(name="owner", updatable = false, nullable = false)
 	private Teacher owner;
 	@ManyToMany(fetch = FetchType.LAZY)
 	@JoinTable(name = "groupe_student",
@@ -37,6 +37,7 @@ public class Groupe {
 	@JsonIgnore
 	@ManyToMany(mappedBy="allowedGroupes" , fetch = FetchType.LAZY)
 	private List<LearningEvent> events = new ArrayList<>();
+    @Column(name = "accepted_users")
 	private String acceptedStudents = "";
 	
 	

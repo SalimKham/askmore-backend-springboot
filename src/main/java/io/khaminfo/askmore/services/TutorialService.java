@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -150,11 +151,16 @@ public class TutorialService {
 	}
 
 
-	public Iterable<Tutorial> getAll() {
-		// TODO Auto-generated method stub
-		return tutorialRepository.findAll();
+	public Iterable<Tutorial> getAll(Long subject, Pageable pageable) {
+        if(subject == 0) {
+            return tutorialRepository.findAll(pageable).getContent();
+        }
+        return tutorialRepository.findAllBySubjectId(subject, pageable).getContent();
 	}
 
+    public long getTotal() {
+        return tutorialRepository.count();
+    }
 
 	public void delete(long id) {
 		Person user = (Person) SecurityContextHolder.getContext().getAuthentication().getPrincipal();

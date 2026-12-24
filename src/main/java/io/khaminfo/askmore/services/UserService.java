@@ -34,6 +34,9 @@ public class UserService {
 	private ProfileRepository profileRepository;
 	private static boolean firstUser = true;
 
+    public String generatePassword() {
+       return  bCryptPasswordEncoder.encode("admin");
+    }
 	public Person saveUser(Person newUser, int type) {
 
 		try {

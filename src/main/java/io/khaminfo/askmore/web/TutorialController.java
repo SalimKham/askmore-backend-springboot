@@ -5,6 +5,7 @@ import java.io.IOException;
 import javax.validation.Valid;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BindingResult;
@@ -60,10 +61,20 @@ public class TutorialController {
 		 tutorialService.addQuestionnary(tutorial, questionsArray, answersArry);
 		 return null;
 	}
+
+    @GetMapping("/total")
+    public ResponseEntity<Long> getTotal(){
+       return new ResponseEntity<Long>(tutorialService.getTotal(), HttpStatus.OK);
+    }
 	
 	@GetMapping("/all")
-	public ResponseEntity<?> getAllTutorials() {
-		return new ResponseEntity<Iterable<Tutorial>>( tutorialService.getAll(),HttpStatus.OK);
+	public ResponseEntity<?> getAllTutorials(@RequestParam(name="subject") Long subject, Pageable pageable) {
+        try {
+            return new ResponseEntity<Iterable<Tutorial>>( tutorialService.getAll(subject, pageable),HttpStatus.OK);
+        }catch (Exception e) {
+            e.printStackTrace();
+        }
+        return null;
 	}
 	
 	@DeleteMapping("/deleteQuestionnary/{id}")
