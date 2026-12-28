@@ -22,7 +22,7 @@ public class ScriptToDropBox implements Runnable {
 	private  DbxRequestConfig config = DbxRequestConfig.newBuilder("dropbox/ask-more").build();
 	private  DbxClientV2 client = new DbxClientV2(config, ACCESS_TOKEN);
 	private  Object monitor = new Object();
-	public  boolean change  = false;
+	public  static boolean change  = false;
 	private static JdbcTemplate jdbcTemplate;
 
 	@SuppressWarnings("deprecation")
