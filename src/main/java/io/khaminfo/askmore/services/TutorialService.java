@@ -8,6 +8,7 @@ import java.io.ByteArrayInputStream;
 import java.util.ArrayList;
 import java.util.List;
 
+import io.khaminfo.askmore.config.DropBoxClient;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Pageable;
@@ -35,6 +36,8 @@ import io.khaminfo.askmore.repositories.ResponseRepository;
 import io.khaminfo.askmore.repositories.SubjectRepository;
 import io.khaminfo.askmore.repositories.TutorialRepository;
 
+import javax.annotation.PostConstruct;
+
 @Service
 public class TutorialService {
 	@Autowired
@@ -49,11 +52,8 @@ public class TutorialService {
 	private ResponseRepository responseRepository;
 	@Autowired
 	private GroupeService groupeService;
-    @Value("${dropbox.token}")
-    private  String ACCESS_TOKEN;
-	DbxRequestConfig config = DbxRequestConfig.newBuilder("dropbox/ask-more").build();
-    DbxClientV2 client = new DbxClientV2(config, ACCESS_TOKEN);
-	
+    DropBoxClient DbBoxClient;
+
 	public Tutorial addTutorial(long subject , String allowedGroupes , Tutorial tutorial ,MultipartFile file  ) {
 		Person user = (Person) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
 		if (user.getType() != 3) {
@@ -65,9 +65,9 @@ public class TutorialService {
  	            byte[] bytes = file.getBytes();
  	            
  	            String name = ImageUtils.getRandomName();
- 	           client.files().uploadBuilder("/pdfs/"+name+".pdf")
+                 DbBoxClient.client().files().uploadBuilder("/pdfs/"+name+".pdf")
                .uploadAndFinish(new ByteArrayInputStream(bytes));
-       String url = client.sharing().createSharedLinkWithSettings("/pdfs/"+name+".pdf", SharedLinkSettings.newBuilder().withRequestedVisibility(RequestedVisibility.PUBLIC).build()).getUrl();	
+       String url =   DbBoxClient.client().sharing().createSharedLinkWithSettings("/pdfs/"+name+".pdf", SharedLinkSettings.newBuilder().withRequestedVisibility(RequestedVisibility.PUBLIC).build()).getUrl();
  	            tutorial.setContent(url.substring(0,url.lastIndexOf('.'))+".pdf?raw=1");	 
              }
              

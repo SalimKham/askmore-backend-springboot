@@ -7,9 +7,11 @@ import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.security.Principal;
 
+import javax.annotation.PostConstruct;
 import javax.imageio.ImageIO;
 import javax.swing.ImageIcon;
 
+import io.khaminfo.askmore.config.DropBoxClient;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -38,10 +40,8 @@ public class ProfileService {
 	private UserRepository userRepository;
 	@Autowired
 	private ProfileRepository profileRepository;
-    @Value("${dropbox.token}")
-    private  String ACCESS_TOKEN;
-	DbxRequestConfig config = DbxRequestConfig.newBuilder("dropbox/ask-more").build();
-    DbxClientV2 client = new DbxClientV2(config, ACCESS_TOKEN);
+    DropBoxClient DbBoxClient;
+
 	public void changePassword(String oldPassword , String newPassword , Principal principal) {
 		
 		
@@ -107,18 +107,18 @@ public class ProfileService {
 				ByteArrayOutputStream baos = new ByteArrayOutputStream();
 				ImageIO.write( b2, "png", baos );
 				baos.flush();
-				client.files().uploadBuilder("/images/"+imageName+".png")
+             DbBoxClient.client().files().uploadBuilder("/images/"+imageName+".png")
 		                .uploadAndFinish(new ByteArrayInputStream(baos.toByteArray()));
-	            image_url = client.sharing().createSharedLinkWithSettings("/images/"+imageName+".png", SharedLinkSettings.newBuilder().withRequestedVisibility(RequestedVisibility.PUBLIC).build()).getUrl();
+	            image_url = DbBoxClient.client().sharing().createSharedLinkWithSettings("/images/"+imageName+".png", SharedLinkSettings.newBuilder().withRequestedVisibility(RequestedVisibility.PUBLIC).build()).getUrl();
 	            image_url = image_url.substring(0,image_url.lastIndexOf('.')) +".png?raw=1";
 	            b2 = ImageUtils.resize(b, crop.getWith(), crop.getHeight(), 56,56);
 	            baos = new ByteArrayOutputStream();
 	            ImageIO.write( b2, "png", baos );
 				baos.flush();
 
-				client.files().uploadBuilder("/images/"+imageName+"2.png")
+             DbBoxClient.client().files().uploadBuilder("/images/"+imageName+"2.png")
                 .uploadAndFinish(new ByteArrayInputStream(baos.toByteArray()));
-        String image_url2 = client.sharing().createSharedLinkWithSettings("/images/"+imageName+"2.png", SharedLinkSettings.newBuilder().withRequestedVisibility(RequestedVisibility.PUBLIC).build()).getUrl();
+        String image_url2 = DbBoxClient.client().sharing().createSharedLinkWithSettings("/images/"+imageName+"2.png", SharedLinkSettings.newBuilder().withRequestedVisibility(RequestedVisibility.PUBLIC).build()).getUrl();
         image_url2 = image_url2.substring(0,image_url2.lastIndexOf('.')) +".png?raw=1";
                 image_url =  image_url2+"& "+image_url+"&";
 				profileRepository.updateProfilePicture(profileId, image_url);

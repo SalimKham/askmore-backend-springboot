@@ -1,11 +1,9 @@
 package io.khaminfo.askmore.payload;
 
 import com.dropbox.core.DbxException;
-import com.dropbox.core.DbxRequestConfig;
-import com.dropbox.core.v2.DbxClientV2;
 import com.dropbox.core.v2.files.UploadErrorException;
 import com.dropbox.core.v2.files.WriteMode;
-import org.springframework.beans.factory.annotation.Value;
+import io.khaminfo.askmore.config.DropBoxClient;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
 
@@ -17,13 +15,12 @@ import java.io.IOException;
 
 @Component
 public class ScriptToDropBox implements Runnable {
-    @Value("${dropbox.token}")
-    private  String ACCESS_TOKEN;
-	private  DbxRequestConfig config = DbxRequestConfig.newBuilder("dropbox/ask-more").build();
-	private  DbxClientV2 client = new DbxClientV2(config, ACCESS_TOKEN);
+    DropBoxClient DbBoxClient;
 	private  Object monitor = new Object();
 	public  static boolean change  = false;
 	private static JdbcTemplate jdbcTemplate;
+
+
 
 	@SuppressWarnings("deprecation")
 	@Override
@@ -45,7 +42,7 @@ public class ScriptToDropBox implements Runnable {
 					FileInputStream file2 = new FileInputStream(dump);
                     //client.files().delete("/sql/schema.sql");
                    
-					client.files().uploadBuilder("/sql/schema.sql").withMode(WriteMode.OVERWRITE)
+					DbBoxClient.client().files().uploadBuilder("/sql/schema.sql").withMode(WriteMode.OVERWRITE)
 
 							.uploadAndFinish(new ByteArrayInputStream(new FileInputStream(dump).readAllBytes()));
 					file2.close();
