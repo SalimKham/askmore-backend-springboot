@@ -1,30 +1,28 @@
 package io.khaminfo.askmore.payload;
 
-import java.io.ByteArrayInputStream;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
-
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.stereotype.Component;
-import org.springframework.util.ResourceUtils;
-
 import com.dropbox.core.DbxException;
 import com.dropbox.core.DbxRequestConfig;
 import com.dropbox.core.v2.DbxClientV2;
 import com.dropbox.core.v2.files.UploadErrorException;
 import com.dropbox.core.v2.files.WriteMode;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.stereotype.Component;
+
+import java.io.ByteArrayInputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
 
 
 @Component
 public class ScriptToDropBox implements Runnable {
     @Value("${dropbox.token}")
     private  String ACCESS_TOKEN;
-	private static DbxRequestConfig config = DbxRequestConfig.newBuilder("dropbox/ask-more").build();
-	private static DbxClientV2 client = new DbxClientV2(config, ACCESS_TOKEN);
-	private static Object monitor = new Object();
-	public static boolean change  = false;
+	private  DbxRequestConfig config = DbxRequestConfig.newBuilder("dropbox/ask-more").build();
+	private  DbxClientV2 client = new DbxClientV2(config, ACCESS_TOKEN);
+	private  Object monitor = new Object();
+	public  boolean change  = false;
 	private static JdbcTemplate jdbcTemplate;
 
 	@SuppressWarnings("deprecation")
