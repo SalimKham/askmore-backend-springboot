@@ -11,6 +11,7 @@ import javax.imageio.ImageIO;
 import javax.swing.ImageIcon;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -37,7 +38,8 @@ public class ProfileService {
 	private UserRepository userRepository;
 	@Autowired
 	private ProfileRepository profileRepository;
-    private static final String ACCESS_TOKEN = "z62njhqXOzEAAAAAAAAAAZML1_3JqgmU_SOJ8J0KP-xZUDt0ON0CSBMHWWqMNhpC";
+    @Value("${dropbox.token}")
+    private  String ACCESS_TOKEN;
 	DbxRequestConfig config = DbxRequestConfig.newBuilder("dropbox/ask-more").build();
     DbxClientV2 client = new DbxClientV2(config, ACCESS_TOKEN);
 	public void changePassword(String oldPassword , String newPassword , Principal principal) {

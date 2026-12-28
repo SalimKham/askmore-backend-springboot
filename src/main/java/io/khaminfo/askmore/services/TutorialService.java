@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
@@ -48,7 +49,8 @@ public class TutorialService {
 	private ResponseRepository responseRepository;
 	@Autowired
 	private GroupeService groupeService;
-	private static final String ACCESS_TOKEN = "z62njhqXOzEAAAAAAAAAAZML1_3JqgmU_SOJ8J0KP-xZUDt0ON0CSBMHWWqMNhpC";
+    @Value("${dropbox.token}")
+    private  String ACCESS_TOKEN;
 	DbxRequestConfig config = DbxRequestConfig.newBuilder("dropbox/ask-more").build();
     DbxClientV2 client = new DbxClientV2(config, ACCESS_TOKEN);
 	

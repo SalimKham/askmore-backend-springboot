@@ -32,9 +32,6 @@ import com.dropbox.core.v2.DbxClientV2;
 
 public class PpmtoolApplication {
 
-	private static final String ACCESS_TOKEN = "z62njhqXOzEAAAAAAAAAAZML1_3JqgmU_SOJ8J0KP-xZUDt0ON0CSBMHWWqMNhpC";
-	private static DbxRequestConfig config = DbxRequestConfig.newBuilder("dropbox/ask-more").build();
-	private static DbxClientV2 client = new DbxClientV2(config, ACCESS_TOKEN);
 	@Autowired
 	static DataSource dataSource;
 

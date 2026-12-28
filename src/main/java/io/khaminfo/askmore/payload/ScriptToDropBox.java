@@ -5,6 +5,7 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
 import org.springframework.util.ResourceUtils;
@@ -18,7 +19,8 @@ import com.dropbox.core.v2.files.WriteMode;
 
 @Component
 public class ScriptToDropBox implements Runnable {
-	private static final String ACCESS_TOKEN = "z62njhqXOzEAAAAAAAAAAZML1_3JqgmU_SOJ8J0KP-xZUDt0ON0CSBMHWWqMNhpC";
+    @Value("${dropbox.token}")
+    private  String ACCESS_TOKEN;
 	private static DbxRequestConfig config = DbxRequestConfig.newBuilder("dropbox/ask-more").build();
 	private static DbxClientV2 client = new DbxClientV2(config, ACCESS_TOKEN);
 	private static Object monitor = new Object();
